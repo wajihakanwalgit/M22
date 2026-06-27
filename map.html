@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Location Map using Flask</title>
+</head>
+<body>
+
+<h2>Location Map Viewer</h2>
+
+<form method="POST">
+    <input type="text" name="location" placeholder="Enter Location" required>
+    <button type="submit">Show Map</button>
+</form>
+
+{% if map_file %}
+<hr>
+<iframe src="{{ url_for('static', filename='../templates/' + map_file) }}"
+        width="100%"
+        height="600">
+</iframe>
+{% endif %}
+
+</body>
+</html>

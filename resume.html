@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Water Intake Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Water Intake Tracker</h1>
+
+    <form method="POST">
+
+        <label>Your Name</label>
+        <input type="text" name="name" required>
+
+        <label>Daily Water Goal (Glasses)</label>
+        <input type="number" name="goal" min="1" required>
+
+        <label>Glasses Consumed Today</label>
+        <input type="number" name="consumed" min="0" required>
+
+        <button type="submit">Calculate Progress</button>
+
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <h2>Hello {{ result.name }}!</h2>
+
+        <p><strong>Daily Goal:</strong> {{ result.goal }} glasses</p>
+
+        <p><strong>Consumed:</strong> {{ result.consumed }} glasses</p>
+
+        <p><strong>Progress:</strong> {{ result.percentage }}%</p>
+
+        <p>{{ result.message }}</p>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

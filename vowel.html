@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vowel Counter App</title>
+</head>
+<body>
+
+<h2>Vowel Counter Application</h2>
+
+<form method="POST">
+    <input type="text" name="text" placeholder="Enter a string" required>
+    <button type="submit">Count Vowels</button>
+</form>
+
+{% if result is not none %}
+    <h3>Input Text: {{ text }}</h3>
+    <h3>Number of Vowels: {{ result }}</h3>
+{% endif %}
+
+</body>
+</html>
